@@ -1,0 +1,287 @@
+{
+    "CentroLucroOcorrencia": "CTB002",
+    "ClasseBonusSegurado": 0,
+    "CodigoCategoriaTarifaria": 23,
+    "CodigoClienteOperacionalCorretor": 99010532,
+    "CodigoFormaPagamento": "0050",
+    "CodigoProdutoBase": "31040",
+    "CodigoSeguradoraAnterior": 0,
+    "CodigoTipoMeioCobranca": "FB",
+    "DataEmissao": "2025-06-26T00:00:00Z",
+    "DataEmissaoEndossoSubstituicaoItem": "2025-06-26T00:00:00Z",
+    "DataInicioVigenciaApolice": "2025-06-26T00:00:00Z",
+    "DataNascimentoSegurado": null,
+    "DataNascimentoTerceiro": null,
+    "TipoFormaVenda": 0,
+    "IndicadorAdquiridoConcessionaria": false,
+    "IndicadorApoliceCancelada": false,
+    "IndicadorApoliceRevenda": false,
+    "IndicadorDispositivoAntiFurto": true,
+    "IndicadorElegivelVistoriaDomicilio": false,
+    "IndicadorItemRenovado": false,
+    "IndicadorPecasNovasOriginais": false,
+    "IndicadorRenovacaoAutomatica": false,
+    "IndicadorResidente17a24": false,
+    "IndicadorVeiculoZeroQuilometro": false,
+    "PercentualFatorAjuste": 0,
+    "PercentualVistoriaImagem": 0,
+    "PercentualVistoriaImagemSegurado": 0,
+    "PercentualVistoriaImagemTerceiro": 0,
+    "QuantidadeOcorrenciasTerceiro": 0,
+    "QuantidadeParcelas": 1,
+    "ScoreCreditoSegurado": 0,
+    "ScoreCreditoTerceiro": 0,
+    "ScoreCrivoInfocarPorChassiPF": 0,
+    "ScoreCrivoInfocarPorChassiPFPrimeiraConsulta": 0,
+    "ScorePersonalizadoSegurado": 0,
+    "ScorePersonalizadoTerceiro": 0,
+    "SeguradoAssumeCulpa": "N",
+    "SexoSeguradoBoaVista": null,
+    "SexoTerceiroBoaVista": null,
+    "TipoCanalVenda": 8,
+    "TipoCombustivelVeiculoApolice": "3",
+    "IndicadorTipoPrestadorInterno": false,
+    "IndicadorTipoPrestadorPeritoInterno": false,
+    "TipoRenovacao": "1",
+    "TipoUsoVeiculo": 37,
+    "TotalVistoriasSegurado": 0,
+    "TotalVistoriasTerceiro": 0,
+    "ValorFranquiaSegurado": 0,
+    "IndicadorTerceirosEnvolvidos": false,
+    "ValorPremioDevido": 16381.79,
+    "DataProposta": "2025-06-26T00:00:00Z",
+    "AvariasSegurado": [
+        {
+          "CodigoAvaria": 1,
+          "CodigoLocal": 2
+        }
+    ],
+    "AvariasTerceiro": [
+        {
+          "CodigoAvaria": 1,
+          "CodigoLocal": 2
+        }
+    ],
+    "Endossos": [
+        {
+            "CodigoEmissao": 1,
+            "CodigoStatusEmissao": 3,
+            "NumeroEndosso": 0,
+            "TipoMotivoEndosso": 0,
+            "TipoFormaPagamento": "FB",
+            "CodigoFormaPagamento": "0050"
+        }
+    ],
+    "Coberturas": [
+        {
+            "CodigoCobertura": "31013",
+            "ValorCobertura": 99148,
+            "CodigoVerba": "I90"
+        },
+        {
+            "CodigoCobertura": "53001",
+            "ValorCobertura": 100000,
+            "CodigoVerba": "A07"
+        },
+        {
+            "CodigoCobertura": "53001",
+            "ValorCobertura": 100000,
+            "CodigoVerba": "A08"
+        }
+    ],
+    "VeiculoSegurado": {
+        "LaudosVistoriaPreviaSegurado": [
+            {
+                "CodigoMotivoVistoria": 5,
+                "CodigoParecerVistoria": 2,
+                "IndicadorDispensa": false
+            }
+        ],
+        "AnoFabricacao": 2008,
+        "AnoModelo": 2008,
+        "Cambio": "mecanico",
+        "Caracteristica": "misto",
+        "Carga": 0,
+        "CategoriaFipe": "utilitari",
+        "CavalosMotor": 163,
+        "CilindradaMotor": 3000,
+        "Configuracao": "suvmedio",
+        "Importacao": "nacionalmercosul",
+        "Marca": "toyota",
+        "Porte": "med",
+        "QuantidadePassageiros": 5,
+        "QuantidadePortas": 4,
+        "ValorVeiculoFipe": 99911,
+        "DescricaoModelo": "HILUX SW4 SRV D4-D 4X4 3.0 TDI DIES. MEC",
+        "Combustivel": "Dies."
+    },
+    "VeiculoTerceiro": {
+        "AnoFabricacao": 0,
+        "AnoModelo": 0,
+        "Cambio": null,
+        "Caracteristica": null,
+        "Carga": 0,
+        "CategoriaFipe": null,
+        "CavalosMotor": 0,
+        "CilindradaMotor": 0,
+        "Configuracao": null,
+        "Importacao": null,
+        "Marca": null,
+        "Porte": null,
+        "QuantidadePassageiros": 0,
+        "QuantidadePortas": 0,
+        "ValorVeiculoFipe": 0,
+        "DescricaoModelo": null,
+        "Combustivel": null
+    },
+    "AvisoSegurado": {
+        "CanalAbertura": "APP",
+        "CodigoEvento": 20,
+        "CodigoOrgaoEmissor": 16,
+        "CodigoRegional": "SRN",
+        "CodigoTipoPessoaReclamante": 1,
+        "DataAberturaAviso": "2025-08-25T17:32:00Z",
+        "DataOcorrencia": "2025-08-25T17:31:00Z",
+        "DescricaoOcorrencia": "fdsfdsfd",
+        "DescricaoLocalOcorrencia": "rua teste teste",
+        "UfOcorrencia": "BA",
+        "NomeBairroOcorrencia": "teste",
+        "CepOcorrencia": 0,
+        "IndicadorBoletimOcorrencia": false,
+        "IndicadorOptouDescontoFranquia": false,
+        "IndicadorOutrosDanos": false,
+        "IndicadorPossuiVitimaLesionada": false,
+        "IndicadorPossuiVitimaOcorrencia": false,
+        "IndicadorUsoGuincho": false,
+        "TipoBeneficio": 0,
+        "TipoGuincho": 0,
+        "IndicadorVeiculoNaOficina": false,
+        "NomeCidadeOcorrencia": "AIQUARA"
+    },
+    "AvisoTerceiro": {
+        "CanalAbertura": null,
+        "CodigoEvento": 0,
+        "CodigoOrgaoEmissor": 0,
+        "CodigoRegional": null,
+        "CodigoTipoPessoaReclamante": 0,
+        "DataAberturaAviso": null,
+        "DataOcorrencia": null,
+        "DescricaoOcorrencia": null,
+        "DescricaoLocalOcorrencia": null,
+        "UfOcorrencia": null,
+        "NomeBairroOcorrencia": null,
+        "CepOcorrencia": 0,
+        "IndicadorBoletimOcorrencia": false,
+        "IndicadorOptouDescontoFranquia": false,
+        "IndicadorOutrosDanos": false,
+        "IndicadorPossuiVitimaLesionada": false,
+        "IndicadorPossuiVitimaOcorrencia": false,
+        "IndicadorUsoGuincho": false,
+        "TipoBeneficio": 0,
+        "TipoGuincho": 0,
+        "IndicadorVeiculoNaOficina": false,
+        "NomeCidadeOcorrencia": null
+    },
+    "OficinaSegurado": {
+        "Codigo": 0,
+        "Cep": 0,
+        "IndicadorFastService": false,
+        "VersaoOrcamento": 1,
+        "Valor": 0,
+        "ValorLiquidoEstimativaComplementar": 0,
+        "ValorLiquidoEstimativaFornecimentoPecas": 0,
+        "ClassificacaoPrioridade": 0,
+        "TipoFormaPagamento": null,
+        "Indicador24H": false
+    },
+    "OficinaTerceiro": {
+        "Codigo": 0,
+        "Cep": 0,
+        "IndicadorFastService": false,
+        "VersaoOrcamento": 0,
+        "Valor": 0,
+        "ValorLiquidoEstimativaComplementar": 0,
+        "ValorLiquidoEstimativaFornecimentoPecas": 0,
+        "ClassificacaoPrioridade": 0,
+        "TipoFormaPagamento": null,
+        "Indicador24H": false
+    },
+    "Condutor": {
+        "CodigoSequencial": 1,
+        "DataNascimento": "2000-10-10T00:00:00Z",
+        "EstadoCivil": 2,
+        "IndicadorSegurado": true,
+        "NomePrincipalApolice": "TESTE ENDOSSO ALT",
+        "NomeSinistro": "Teste Endosso Alt",
+        "Sexo": "F",
+        "Tipo": 1,
+        "QuantidadeCpfCnpjCheckListCondutor": 0,
+        "IndicadorCondutorSinistroPossuiCotacao": false,
+        "IndicadorCondutorSinistroIgualCondutorPrincipal": true,
+        "IndicadorCondutorSinistroMenor25Anos": true
+    },
+    "RegistrosNacionalSinistroSegurado": [
+        {
+            "DataOcorrencia": "1980-04-15T00:00:00Z",
+            "TipoIndenizacao": 3
+        }
+    ],
+    "RegistrosNacionalSinistroTerceiro": [
+        {
+            "DataOcorrencia": "1980-04-15T00:00:00Z",
+            "TipoIndenizacao": 3
+        }
+    ],
+    "LatitudeOcorrencia": -14.12944444,
+    "LongitudeOcorrencia": -39.88777778,
+    "LatitudeRisco": -23.67469769,
+    "LongitudeRisco": -46.46526755,
+    "NumeroOcorrencia": 10104300,
+    "Apolice": {
+        "Coberturas": {
+            "Basica": {
+                "EstimativaLiquida": 0,
+                "ValorIS": 0
+            },
+            "RcfDanosMateriais": {
+                "ValorIS": 100000
+            },
+            "ValorTotalIS": 299148
+        },
+        "CodigoRamoContrato": 3100,
+        "DataFimVigencia": "2025-08-25T17:31:00Z",
+        "IndicadorApoliceRenovadaAposOcorrencia": false,
+        "TipoUtilizacaoVeiculoParticular": true,
+        "DataPrimeiraEmissao": "2025-08-25T17:31:00Z"
+    },
+    "CepOficina": null,
+    "CepRisco": "9370370",
+    "IndicadorCorretorListaRestritivaTotal": false,
+    "DataOcorrenciaRns": "2025-08-25T17:31:00Z",
+    "DataUltimaUtilizacaoAssistencia": "2025-08-25T17:31:00Z",
+    "DistanciaOcorrenciaCepRisco": 1263,
+    "DistanciaOficinaCepRisco": 0,
+    "DistanciaOficinaOcorrencia": 0,
+    "EstimativaBrutaSegurado": 0,
+    "IndicadorBoVitima": false,
+    "IndicadorCPFCNPJListaRestritivaTotal": false,
+    "IndicadorOcorrenciaSegurado": true,
+    "QtdSinistrosHistoricoRns": 0,
+    "Segurado": {
+        "QuantidadeCpfCnpjCheckListSegurado": 0,
+        "IndicadorConstatacaoDanosOcrSegurado": false,
+        "IndicadorPessoaFisica": true,
+        "PossuiVistoriaPendente": true,
+        "QuantidadeTotalTerceirosEnvolvidos": 0
+    },
+    "TotalOrcamentoTerceiros": 0,
+    "ValorOrcamento": 0,
+    "Veiculo": {
+        "QuantidadeInvestigacaoChassiCheckList": 0,
+        "DescricaoCategoriaTarifaria": "PICK-UP\u0060S PESADAS PESSOAS IMP.",
+        "IndicadorListaRestritivaTotal": false,
+        "IndicadorLeilao": false,
+        "IndicadorMoto": false,
+        "QuantidadeSinistrosRNS": 0
+    }
+}
