@@ -1,222 +1,219 @@
+"""Yelum-specific dataclasses for insurance requests.
+
+This module contains dataclasses specific to the Yelum insurance system,
+inheriting from common base classes and adding Yelum-specific fields.
+"""
+
 from dataclasses import dataclass
-from typing import List, Optional, Union, Dict, Any
-from datetime import datetime
+from typing import List, Optional, Dict, Any
 import json
 
+from common_dataclasses import (
+    CoberturasApolice, ApoliceYelum, RegistroNacionalSinistro, VeiculoTerceiroBase,
+    VeiculoSeguradoBase, AvisoSeguradoBase, AvisoTerceiroBase, OficinaSeguradoBase,
+    OficinaTerceiroBase, CondutorBase,
+    Avaria, Endosso, Cobertura, LaudoVistoriaPreviaSegurado, Segurado, Veiculo
+)
+
+__all__ = [
+    'VeiculoSegurado', 'VeiculoTerceiro', 'AvisoSegurado', 'AvisoTerceiro',
+    'OficinaSegurado', 'OficinaTerceiro', 'Condutor', 'YelumRequest'
+]
+
+
+# Dataclasses específicas para Yelum
 
 @dataclass
-class Avaria:
-    CodigoAvaria: int
-    CodigoLocal: int
-
-
-@dataclass
-class Endosso:
-    CodigoEmissao: int
-    CodigoStatusEmissao: int
-    NumeroEndosso: int
-    TipoMotivoEndosso: int
-    TipoFormaPagamento: str
-    CodigoFormaPagamento: str
-
-
-@dataclass
-class Cobertura:
-    CodigoCobertura: str
-    ValorCobertura: int
-    CodigoVerba: str
-
-
-@dataclass
-class LaudoVistoriaPreviaSegurado:
-    CodigoMotivoVistoria: int
-    CodigoParecerVistoria: int
-    IndicadorDispensa: bool
-
-
-@dataclass
-class VeiculoSegurado:
+class VeiculoSegurado(VeiculoSeguradoBase):
+    """Veículo segurado específico para Yelum.
+    
+    Herda campos comuns e adiciona campos específicos do sistema Yelum.
+    
+    Attributes:
+        LaudosVistoriaPreviaSegurado: Lista de laudos de vistoria prévia
+        Cambio: Tipo de câmbio
+        Caracteristica: Características do veículo
+        Carga: Capacidade de carga
+        CategoriaFipe: Categoria na tabela FIPE
+        CavalosMotor: Potência do motor em cavalos
+        CilindradaMotor: Cilindrada do motor
+        QuantidadePassageiros: Quantidade de passageiros
+        QuantidadePortas: Quantidade de portas
+        Combustivel: Tipo de combustível
+    """
     LaudosVistoriaPreviaSegurado: List[LaudoVistoriaPreviaSegurado]
-    AnoFabricacao: int
-    AnoModelo: int
     Cambio: str
     Caracteristica: str
     Carga: int
     CategoriaFipe: str
     CavalosMotor: int
     CilindradaMotor: int
-    Configuracao: str
-    Importacao: str
-    Marca: str
-    Porte: str
     QuantidadePassageiros: int
     QuantidadePortas: int
-    ValorVeiculoFipe: int
-    DescricaoModelo: str
     Combustivel: str
 
 
 @dataclass
-class VeiculoTerceiro:
-    AnoFabricacao: int
-    AnoModelo: int
+class VeiculoTerceiro(VeiculoTerceiroBase):
+    """Veículo terceiro específico para Yelum.
+    
+    Herda campos comuns e adiciona campos específicos do sistema Yelum.
+    
+    Attributes:
+        Cambio: Tipo de câmbio
+        Caracteristica: Características do veículo
+        Carga: Capacidade de carga
+        CategoriaFipe: Categoria na tabela FIPE
+        CavalosMotor: Potência do motor em cavalos
+        CilindradaMotor: Cilindrada do motor
+        QuantidadePassageiros: Quantidade de passageiros
+        QuantidadePortas: Quantidade de portas
+        Combustivel: Tipo de combustível
+    """
     Cambio: Optional[str]
     Caracteristica: Optional[str]
     Carga: int
     CategoriaFipe: Optional[str]
     CavalosMotor: int
     CilindradaMotor: int
-    Configuracao: Optional[str]
-    Importacao: Optional[str]
-    Marca: Optional[str]
-    Porte: Optional[str]
     QuantidadePassageiros: int
     QuantidadePortas: int
-    ValorVeiculoFipe: int
-    DescricaoModelo: Optional[str]
     Combustivel: Optional[str]
 
 
 @dataclass
-class AvisoSegurado:
-    CanalAbertura: str
-    CodigoEvento: int
+class AvisoSegurado(AvisoSeguradoBase):
+    """Aviso segurado específico para Yelum.
+    
+    Herda campos comuns e adiciona campos específicos do sistema Yelum.
+    
+    Attributes:
+        CodigoOrgaoEmissor: Código do órgão emissor
+        CodigoRegional: Código regional
+        DescricaoLocalOcorrencia: Descrição do local da ocorrência
+        UfOcorrencia: UF da ocorrência
+        NomeBairroOcorrencia: Nome do bairro da ocorrência
+        CepOcorrencia: CEP da ocorrência
+        IndicadorOptouDescontoFranquia: Indica se optou por desconto de franquia
+        TipoBeneficio: Tipo de benefício
+        TipoGuincho: Tipo de guincho
+        NomeCidadeOcorrencia: Nome da cidade da ocorrência
+    """
     CodigoOrgaoEmissor: int
     CodigoRegional: str
-    CodigoTipoPessoaReclamante: int
-    DataAberturaAviso: str
-    DataOcorrencia: str
-    DescricaoOcorrencia: str
     DescricaoLocalOcorrencia: str
     UfOcorrencia: str
     NomeBairroOcorrencia: str
     CepOcorrencia: int
-    IndicadorBoletimOcorrencia: bool
     IndicadorOptouDescontoFranquia: bool
-    IndicadorOutrosDanos: bool
-    IndicadorPossuiVitimaLesionada: bool
-    IndicadorPossuiVitimaOcorrencia: bool
-    IndicadorUsoGuincho: bool
     TipoBeneficio: int
     TipoGuincho: int
-    IndicadorVeiculoNaOficina: bool
     NomeCidadeOcorrencia: str
 
 
 @dataclass
-class AvisoTerceiro:
-    CanalAbertura: Optional[str]
-    CodigoEvento: int
+class AvisoTerceiro(AvisoTerceiroBase):
+    """Aviso terceiro específico para Yelum.
+    
+    Herda campos comuns e adiciona campos específicos do sistema Yelum.
+    
+    Attributes:
+        CodigoOrgaoEmissor: Código do órgão emissor
+        CodigoRegional: Código regional
+        DescricaoOcorrencia: Descrição da ocorrência
+        DescricaoLocalOcorrencia: Descrição do local da ocorrência
+        UfOcorrencia: UF da ocorrência
+        NomeBairroOcorrencia: Nome do bairro da ocorrência
+        CepOcorrencia: CEP da ocorrência
+        IndicadorOptouDescontoFranquia: Indica se optou por desconto de franquia
+        TipoBeneficio: Tipo de benefício
+        TipoGuincho: Tipo de guincho
+        NomeCidadeOcorrencia: Nome da cidade da ocorrência
+    """
     CodigoOrgaoEmissor: int
     CodigoRegional: Optional[str]
-    CodigoTipoPessoaReclamante: int
-    DataAberturaAviso: Optional[str]
-    DataOcorrencia: Optional[str]
     DescricaoOcorrencia: Optional[str]
     DescricaoLocalOcorrencia: Optional[str]
     UfOcorrencia: Optional[str]
     NomeBairroOcorrencia: Optional[str]
     CepOcorrencia: int
-    IndicadorBoletimOcorrencia: bool
     IndicadorOptouDescontoFranquia: bool
-    IndicadorOutrosDanos: bool
-    IndicadorPossuiVitimaLesionada: bool
-    IndicadorPossuiVitimaOcorrencia: bool
-    IndicadorUsoGuincho: bool
     TipoBeneficio: int
     TipoGuincho: int
-    IndicadorVeiculoNaOficina: bool
     NomeCidadeOcorrencia: Optional[str]
 
 
 @dataclass
-class OficinaSegurado:
-    Codigo: int
+class OficinaSegurado(OficinaSeguradoBase):
+    """Oficina segurado específica para Yelum.
+    
+    Herda campos comuns e adiciona campos específicos do sistema Yelum.
+    
+    Attributes:
+        Cep: CEP da oficina
+        IndicadorFastService: Indica se é fast service
+        VersaoOrcamento: Versão do orçamento
+        ClassificacaoPrioridade: Classificação de prioridade
+        TipoFormaPagamento: Tipo da forma de pagamento
+        Indicador24H: Indica se funciona 24 horas
+    """
     Cep: int
     IndicadorFastService: bool
     VersaoOrcamento: int
-    Valor: int
-    ValorLiquidoEstimativaComplementar: int
-    ValorLiquidoEstimativaFornecimentoPecas: int
     ClassificacaoPrioridade: int
     TipoFormaPagamento: Optional[str]
     Indicador24H: bool
 
 
 @dataclass
-class OficinaTerceiro:
-    Codigo: int
+class OficinaTerceiro(OficinaTerceiroBase):
+    """Oficina terceiro específica para Yelum.
+    
+    Herda campos comuns e adiciona campos específicos do sistema Yelum.
+    
+    Attributes:
+        Cep: CEP da oficina
+        IndicadorFastService: Indica se é fast service
+        VersaoOrcamento: Versão do orçamento
+        ClassificacaoPrioridade: Classificação de prioridade
+        TipoFormaPagamento: Tipo da forma de pagamento
+        Indicador24H: Indica se funciona 24 horas
+    """
     Cep: int
     IndicadorFastService: bool
     VersaoOrcamento: int
-    Valor: int
-    ValorLiquidoEstimativaComplementar: int
-    ValorLiquidoEstimativaFornecimentoPecas: int
     ClassificacaoPrioridade: int
     TipoFormaPagamento: Optional[str]
     Indicador24H: bool
 
 
 @dataclass
-class Condutor:
+class Condutor(CondutorBase):
+    """Condutor específico para Yelum.
+    
+    Herda campos comuns e adiciona campos específicos do sistema Yelum.
+    
+    Attributes:
+        CodigoSequencial: Código sequencial
+        EstadoCivil: Estado civil
+        NomePrincipalApolice: Nome principal na apólice
+        NomeSinistro: Nome no sinistro
+        QuantidadeCpfCnpjCheckListCondutor: Quantidade de CPF/CNPJ no checklist do condutor
+    """
     CodigoSequencial: int
-    DataNascimento: str
     EstadoCivil: int
-    IndicadorSegurado: bool
     NomePrincipalApolice: str
     NomeSinistro: str
-    Sexo: str
-    Tipo: int
     QuantidadeCpfCnpjCheckListCondutor: int
-    IndicadorCondutorSinistroPossuiCotacao: bool
-    IndicadorCondutorSinistroIgualCondutorPrincipal: bool
-    IndicadorCondutorSinistroMenor25Anos: bool
-
-
-@dataclass
-class RegistroNacionalSinistro:
-    DataOcorrencia: str
-    TipoIndenizacao: int
-
-
-@dataclass
-class CoberturasApolice:
-    Basica: dict
-    RcfDanosMateriais: dict
-    ValorTotalIS: int
-
-
-@dataclass
-class Apolice:
-    Coberturas: CoberturasApolice
-    CodigoRamoContrato: int
-    DataFimVigencia: str
-    IndicadorApoliceRenovadaAposOcorrencia: bool
-    TipoUtilizacaoVeiculoParticular: bool
-    DataPrimeiraEmissao: str
-
-
-@dataclass
-class Segurado:
-    QuantidadeCpfCnpjCheckListSegurado: int
-    IndicadorConstatacaoDanosOcrSegurado: bool
-    IndicadorPessoaFisica: bool
-    PossuiVistoriaPendente: bool
-    QuantidadeTotalTerceirosEnvolvidos: int
-
-
-@dataclass
-class Veiculo:
-    QuantidadeInvestigacaoChassiCheckList: int
-    DescricaoCategoriaTarifaria: str
-    IndicadorListaRestritivaTotal: bool
-    IndicadorLeilao: bool
-    IndicadorMoto: bool
-    QuantidadeSinistrosRNS: int
 
 
 @dataclass
 class YelumRequest:
+    """Classe principal para requisições do sistema Yelum.
+    
+    Contém todos os dados necessários para processar uma requisição no sistema Yelum,
+    incluindo informações do veículo, segurado, condutor, avisos, oficinas e apólice.
+    """
     CentroLucroOcorrencia: str
     ClasseBonusSegurado: int
     CodigoCategoriaTarifaria: int
@@ -286,7 +283,7 @@ class YelumRequest:
     LatitudeRisco: float
     LongitudeRisco: float
     NumeroOcorrencia: int
-    Apolice: Apolice
+    Apolice: ApoliceYelum
     CepOficina: Optional[str]
     CepRisco: str
     IndicadorCorretorListaRestritivaTotal: bool
@@ -307,15 +304,23 @@ class YelumRequest:
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> 'YelumRequest':
-        """
-        Create a YelumRequest instance from a dictionary, properly converting nested objects.
+        """Create a YelumRequest instance from a dictionary.
+        
+        Properly converts nested objects and validates required fields.
         
         Args:
             data: Dictionary containing the request data
             
         Returns:
             YelumRequest instance with properly converted nested objects
+            
+        Raises:
+            KeyError: If required fields are missing
+            ValueError: If data validation fails
         """
+        if not isinstance(data, dict):
+            raise ValueError("Data must be a dictionary")
+            
         # Make a copy to avoid modifying the original data
         data = data.copy()
         
@@ -374,7 +379,7 @@ class YelumRequest:
         apolice_data = data['Apolice'].copy()
         coberturas_data = apolice_data['Coberturas']
         apolice_data['Coberturas'] = CoberturasApolice(**coberturas_data)
-        data['Apolice'] = Apolice(**apolice_data)
+        data['Apolice'] = ApoliceYelum(**apolice_data)
         
         # Convert Segurado
         data['Segurado'] = Segurado(**data['Segurado'])
@@ -386,15 +391,24 @@ class YelumRequest:
 
     @classmethod
     def from_json_file(cls, json_file_path: str) -> 'YelumRequest':
-        """
-        Create a YelumRequest instance from a JSON file.
+        """Create a YelumRequest instance from a JSON file.
         
         Args:
             json_file_path: Path to the JSON file
             
         Returns:
             YelumRequest instance
+            
+        Raises:
+            FileNotFoundError: If the JSON file is not found
+            json.JSONDecodeError: If the JSON file is invalid
+            ValueError: If data validation fails
         """
-        with open(json_file_path, 'r', encoding='utf-8') as file:
-            data = json.load(file)
-        return cls.from_dict(data)
+        try:
+            with open(json_file_path, 'r', encoding='utf-8') as file:
+                data = json.load(file)
+            return cls.from_dict(data)
+        except FileNotFoundError:
+            raise FileNotFoundError(f"JSON file not found: {json_file_path}")
+        except json.JSONDecodeError as e:
+            raise json.JSONDecodeError(f"Invalid JSON in file {json_file_path}: {e.msg}", e.doc, e.pos)
